@@ -74,8 +74,6 @@ export const research = {
       { value: "≤ 20", label: "neighbours per agent" },
       { value: "ETH / UCY", label: "benchmarks" },
     ] as Stat[],
-    summaryLine:
-      "Benchmarks: ETH / UCY pedestrian datasets · Metrics: minADE / minFDE · 8-step observation, 12-step horizon · PyTorch",
     note: "Code and results will be linked here.",
     tags: ["PyTorch", "Deep learning", "Probabilistic modelling", "Python"],
   },

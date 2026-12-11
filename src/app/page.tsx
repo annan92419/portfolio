@@ -5,7 +5,6 @@ import {
   homeProjectOrder,
   profile,
   projects,
-  research,
   teaching,
 } from "@/content/site";
 import { ProjectCard } from "@/components/site/project-card";
@@ -84,24 +83,6 @@ export default function Home() {
       </section>
 
       <StatRow stats={homeFacts} variant="strip" />
-
-      <Section
-        title="Active research"
-        action={{ label: "See all", href: "/research" }}
-      >
-        <div className="flex flex-col gap-2.5 rounded-[14px] border border-line bg-surface px-5 py-6 md:px-7">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h3 className="font-display text-xl font-bold text-ink">
-              {research.active.title}
-            </h3>
-            <span className="rounded-full border border-amber/40 px-3 py-[3px] text-[13px] text-amber">
-              {research.active.status}
-            </span>
-          </div>
-          <p className="text-ink-2">{research.active.approach}</p>
-          <p className="text-sm text-muted">{research.active.summaryLine}</p>
-        </div>
-      </Section>
 
       <Section
         title="Selected projects"
