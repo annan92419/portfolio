@@ -87,23 +87,23 @@ function StackCard({
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={(_, info) => { if (info.offset.x < -50) onNext(); }}
       transition={{ duration: 0.35 }}
-      className={`absolute left-0 top-0 h-[260px] w-[180px] select-none overflow-hidden rounded-xl border border-zinc-700/80 bg-zinc-900 shadow-xl ${
+      className={`absolute left-0 top-0 h-[260px] w-[180px] select-none overflow-hidden rounded-xl border border-line-strong bg-surface shadow-xl ${
         isFront ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"
       }`}
     >
-      <div className="h-[182px] w-full overflow-hidden bg-zinc-800">
+      <div className="h-[182px] w-full overflow-hidden bg-line">
         {book.imageUrl && !imgFailed ? (
           <img src={book.imageUrl} alt={book.title} className="h-full w-full object-cover" loading="lazy" onError={() => setImgFailed(true)} />
         ) : (
-          <div className="flex h-full w-full items-center justify-center"><BookOpen size={28} className="text-zinc-600" /></div>
+          <div className="flex h-full w-full items-center justify-center"><BookOpen size={28} className="text-muted" /></div>
         )}
       </div>
       <div className="flex flex-col gap-0.5 p-3">
-        <p className="line-clamp-1 text-[11px] font-semibold text-zinc-100">{book.title}</p>
-        <p className="line-clamp-1 text-[10px] text-zinc-500">{book.author}</p>
+        <p className="line-clamp-1 text-xs font-semibold text-ink">{book.title}</p>
+        <p className="line-clamp-1 text-xs text-muted">{book.author}</p>
         {book.rating && (
-          <span className="mt-1 flex items-center gap-1 text-[10px] text-zinc-600">
-            <Star size={9} className="fill-yellow-400 text-yellow-400" />
+          <span className="mt-1 flex items-center gap-1 text-xs text-muted">
+            <Star size={9} className="fill-amber text-amber" />
             {book.rating.toFixed(2)}
           </span>
         )}
@@ -141,29 +141,29 @@ function SpineCover({ book, active, onEnter, onLeave, tooltipRef }: {
   const cover = (
     <div
       className={`relative h-[120px] w-[78px] shrink-0 cursor-pointer overflow-hidden rounded-lg shadow-md transition-all duration-200 ${
-        active ? "scale-110 shadow-lg shadow-green-500/20 ring-1 ring-green-500/60" : "opacity-75 hover:opacity-100"
+        active ? "scale-110 shadow-lg shadow-accent/20 ring-1 ring-accent/60" : "opacity-75 hover:opacity-100"
       }`}
       onMouseEnter={onEnter} onMouseLeave={onLeave}
     >
       {book.imageUrl && !imgFailed ? (
         <img src={book.imageUrl} alt={`Cover of ${book.title}`} className="h-full w-full object-cover" loading="lazy" onError={() => setImgFailed(true)} />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-zinc-800 px-1">
-          <BookOpen size={18} className="text-zinc-600" />
-          <p className="line-clamp-3 text-center text-[8px] leading-tight text-zinc-600">{book.title}</p>
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-line px-1">
+          <BookOpen size={18} className="text-muted" />
+          <p className="line-clamp-3 text-center text-xs leading-tight text-muted">{book.title}</p>
         </div>
       )}
       {active && (
-        <div ref={tooltipRef} className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2.5 w-44 -translate-x-1/2 rounded-xl border border-zinc-700 bg-zinc-900 p-3 shadow-xl">
-          <p className="line-clamp-2 text-xs font-semibold leading-snug text-zinc-100">{book.title}</p>
-          <p className="mt-0.5 text-[11px] text-zinc-500">by {book.author}</p>
+        <div ref={tooltipRef} className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2.5 w-44 -translate-x-1/2 rounded-xl border border-line-strong bg-surface p-3 shadow-xl">
+          <p className="line-clamp-2 text-xs font-semibold leading-snug text-ink">{book.title}</p>
+          <p className="mt-0.5 text-xs text-muted">by {book.author}</p>
           {book.rating && (
-            <span className="mt-1.5 flex items-center gap-1 text-[11px] text-zinc-500">
-              <Star size={10} className="fill-yellow-400 text-yellow-400" />
+            <span className="mt-1.5 flex items-center gap-1 text-xs text-muted">
+              <Star size={10} className="fill-amber text-amber" />
               {book.rating.toFixed(2)}
             </span>
           )}
-          <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-zinc-700" />
+          <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-line-strong" />
         </div>
       )}
     </div>
@@ -221,6 +221,7 @@ export function ReadingSection({ goodreadsUserId, maxCurrently = 5, maxRead = 50
   const [currentBooks, setCurrentBooks] = useState<BookData[]>(FALLBACK_BOOKS);
   const [readBooks, setReadBooks] = useState<BookData[]>([]);
   const [loading, setLoading] = useState(!!goodreadsUserId);
+  const [isLive, setIsLive] = useState(false);
 
   // card stack order
   const [order, setOrder] = useState<number[]>([]);
@@ -243,16 +244,17 @@ export function ReadingSection({ goodreadsUserId, maxCurrently = 5, maxRead = 50
       fetchShelf(goodreadsUserId, "currently-reading", maxCurrently),
       fetchShelf(goodreadsUserId, "read", maxRead),
     ]).then(([curr, read]) => {
-      if (curr.status === "fulfilled" && curr.value.length > 0) setCurrentBooks(curr.value);
+      if (curr.status === "fulfilled" && curr.value.length > 0) { setCurrentBooks(curr.value); setIsLive(true); }
       if (read.status === "fulfilled") setReadBooks(read.value);
       setLoading(false);
     });
   }, [goodreadsUserId, maxCurrently, maxRead]);
 
+  const readingLabel = isLive ? "Reading" : "Recently read";
   const LiveDot = () => (
     <span className="relative flex h-2 w-2 shrink-0">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-      <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-hover opacity-75" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
     </span>
   );
 
@@ -261,9 +263,9 @@ export function ReadingSection({ goodreadsUserId, maxCurrently = 5, maxRead = 50
       <div className="flex flex-col gap-12 sm:flex-row sm:items-stretch sm:gap-16">
         <div className="flex w-full shrink-0 flex-col justify-between items-center gap-4 sm:w-auto sm:items-start">
           <div className="flex flex-col gap-4 items-center sm:items-start">
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-500"><LiveDot /> Reading</p>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted">Reading</p>
             <div className="relative h-[260px] w-[234px]">
-              {[0,1,2].map(i => <div key={i} style={{ zIndex: 3-i, left: `${i*15}%` }} className="absolute h-[260px] w-[180px] animate-pulse rounded-xl bg-zinc-800" />)}
+              {[0,1,2].map(i => <div key={i} style={{ zIndex: 3-i, left: `${i*15}%` }} className="absolute h-[260px] w-[180px] animate-pulse rounded-xl bg-line" />)}
             </div>
           </div>
           <div className="flex w-[234px] items-center justify-between">
@@ -273,9 +275,9 @@ export function ReadingSection({ goodreadsUserId, maxCurrently = 5, maxRead = 50
         </div>
         <div className="flex min-w-0 flex-col justify-between gap-4">
           <div className="flex flex-col gap-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">Read</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted">Read</p>
             <div className="flex flex-col gap-2">
-              {[0,1].map(row => <div key={row} className="flex gap-1">{Array.from({length:8}).map((_,i) => <div key={i} className="h-[120px] w-[78px] shrink-0 animate-pulse rounded-lg bg-zinc-800" />)}</div>)}
+              {[0,1].map(row => <div key={row} className="flex gap-1">{Array.from({length:8}).map((_,i) => <div key={i} className="h-[120px] w-[78px] shrink-0 animate-pulse rounded-lg bg-line" />)}</div>)}
             </div>
           </div>
           <div className="flex items-center justify-between pt-2">
@@ -293,8 +295,8 @@ export function ReadingSection({ goodreadsUserId, maxCurrently = 5, maxRead = 50
       {/* ── Card stack column ── */}
       <div className="flex w-full shrink-0 flex-col items-center justify-between gap-6 sm:w-auto sm:items-start">
         <div className="flex flex-col items-center gap-4 sm:items-start">
-          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
-            <LiveDot /> Reading
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted">
+            {isLive && <LiveDot />} {readingLabel}
           </p>
           {order.length > 0 && (
             <BookStack books={currentBooks} order={order} onNext={handleNext} />
@@ -312,7 +314,7 @@ export function ReadingSection({ goodreadsUserId, maxCurrently = 5, maxRead = 50
       {readBooks.length > 0 && (
         <div className="flex min-w-0 flex-col justify-between gap-6">
           <div className="flex flex-col gap-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">Read</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted">Read</p>
             <ReadShelf books={readBooks} row1Ref={row1Ref} row2Ref={row2Ref} />
           </div>
           <div className="flex items-center justify-between">
