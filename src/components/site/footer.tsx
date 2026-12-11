@@ -4,7 +4,8 @@ import { profile } from "@/content/site";
 export function Footer() {
   const link = "text-muted transition-colors hover:text-ink";
   return (
-    <footer className="flex flex-col gap-4 border-t border-line px-4 py-8 text-[15px] text-muted md:flex-row md:flex-wrap md:justify-between md:gap-6 md:px-16">
+    <footer className="border-t border-line">
+      <div className="mx-auto w-full max-w-[1312px] flex flex-col gap-4 px-4 py-8 text-[15px] text-muted md:flex-row md:flex-wrap md:justify-between md:gap-6 md:px-16">
       <span>
         {profile.emails.university} · {profile.emails.personal} ·{" "}
         {profile.location}
@@ -23,6 +24,7 @@ export function Footer() {
       <Link href="/about" className={link}>
         Beyond the lab: running, badminton, swimming, reading
       </Link>
+      </div>
     </footer>
   );
 }

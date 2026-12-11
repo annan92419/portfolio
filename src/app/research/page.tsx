@@ -100,7 +100,7 @@ export default function ResearchPage() {
             <div className="text-sm text-muted">Building toward</div>
             <Tags items={research.buildingToward} />
           </div>
-          <p className="max-w-[760px] text-[15px] text-muted">
+          <p className="max-w-[68ch] text-[15px] text-muted">
             {research.thread}
           </p>
         </div>

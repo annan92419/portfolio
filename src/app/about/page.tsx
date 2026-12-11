@@ -45,7 +45,7 @@ export default function AboutPage() {
     <>
       <PageHeader title={pages.about.title} lede={pages.about.lede} />
       <Section title="Bio">
-        <div className="flex max-w-[760px] flex-col gap-4">
+        <div className="flex max-w-[68ch] flex-col gap-4">
           {about.bio.map((p) => (
             <p key={p} className="text-[17px] text-ink-2">
               {p}

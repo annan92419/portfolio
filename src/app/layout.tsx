@@ -15,6 +15,7 @@ const description =
   "Jesse Annan is a Computer Science PhD student at Georgia State University working on multi-agent trajectory prediction.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jesseannan.dev"),
   title: {
     template: "%s · Jesse Annan",
     default: "Jesse Annan — PhD student, trajectory prediction",
@@ -41,7 +42,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Nav />
-        <main id="main" className="flex-1">{children}</main>
+        <main id="main" className="mx-auto w-full max-w-[1312px] flex-1">{children}</main>
         <Footer />
       </body>
     </html>

@@ -32,7 +32,7 @@ export default function TeachingPage() {
         </ul>
       </Section>
       <Section title="How I teach">
-        <p className="max-w-[760px] text-ink-2">{teaching.approach}</p>
+        <p className="max-w-[68ch] text-ink-2">{teaching.approach}</p>
       </Section>
       <Section title="Honours">
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">

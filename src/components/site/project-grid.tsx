@@ -15,6 +15,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
 
   return (
     <div className="px-4 pb-14 pt-7 md:px-16">
+      <h2 className="sr-only">All projects</h2>
       <div className="flex flex-wrap gap-2">
         {projectCategories.map((c) => {
           const active = c === category;

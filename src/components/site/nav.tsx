@@ -36,7 +36,7 @@ export function Nav() {
       aria-label="Main"
       className="sticky top-0 z-50 border-b border-line bg-ground"
     >
-      <div className="flex items-center justify-between px-4 py-4 md:px-16 md:py-5">
+      <div className="mx-auto w-full max-w-[1312px] flex items-center justify-between px-4 py-4 md:px-16 md:py-5">
         <Link
           href="/"
           className="font-display text-[19px] font-bold text-accent transition-colors hover:text-accent-hover"
