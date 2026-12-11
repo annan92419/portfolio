@@ -142,7 +142,13 @@ export default function Home() {
         <ul className="flex flex-col gap-1.5 text-[15px] text-ink-2">
           {awards.map((a) => (
             <li key={a.title}>
-              <span className="font-semibold text-ink">{a.title}</span>,{" "}
+              {a.href ? (
+                  <a href={a.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent">
+                    {a.title}
+                  </a>
+                ) : (
+                  <span className="font-semibold text-ink">{a.title}</span>
+                )},{" "}
               {a.detail} · {a.year}
             </li>
           ))}

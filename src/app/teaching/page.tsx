@@ -42,7 +42,13 @@ export default function TeachingPage() {
               className="rounded-xl border border-line px-[18px] py-4"
             >
               <div className="flex justify-between gap-3">
-                <span className="font-semibold text-ink">{w.title}</span>
+                {w.href ? (
+                  <a href={w.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent">
+                    {w.title}
+                  </a>
+                ) : (
+                  <span className="font-semibold text-ink">{w.title}</span>
+                )}
                 <span className="text-sm text-amber">{w.year}</span>
               </div>
               <div className="text-sm text-muted">{w.detail}</div>

@@ -20,7 +20,7 @@ export type Project = {
   featured: boolean;
 };
 export type Term = { kind: "cs" | "math"; when: string; course: string; detail: string };
-export type Award = { title: string; detail: string; year: string };
+export type Award = { title: string; detail: string; year: string; href?: string };
 export type Publication = {
   title: string;
   authors: string;
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     slug: "airline",
     title: "Airline Sentiment Classification",
     date: "Jul 2023",
-    role: "course project",
+    role: "solo",
     metric: "80.4% accuracy",
     summary:
       "Logistic regression, SVM and naive Bayes on 14,640 tweets about six US airlines.",
@@ -277,7 +277,12 @@ export const teaching = {
 };
 
 export const awards: Award[] = [
-  { title: "Brains & Behavior Fellow", detail: "GSU Neuroscience Institute", year: "2025" },
+  {
+    title: "Brains & Behavior Fellow",
+    detail: "GSU Neuroscience Institute",
+    year: "2025",
+    href: "https://neuroscience.gsu.edu/brains-behavior/bb-fellowship/#1710986534622-b10a3bb9-0045",
+  },
   { title: "2nd Best Project, Graduate Category", detail: "xFPL, Database Systems", year: "2025" },
   { title: "2nd Place, CS Demo Competition", detail: "LingoScape, among 28 teams", year: "2024" },
   { title: "Top Graduate Lab Assistant", detail: "Selected among 15 peers, Commons Math Lab", year: "2024" },
