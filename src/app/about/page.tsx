@@ -3,6 +3,7 @@ import { about, pages, profile } from "@/content/site";
 import { PageHeader } from "@/components/site/page-header";
 import { Section } from "@/components/site/section";
 import { Tags } from "@/components/site/tags";
+import { RaceStrip } from "@/components/site/race-strip";
 import { ReadingStrip } from "@/components/site/reading-strip";
 
 export const metadata: Metadata = { title: pages.about.title };
@@ -87,7 +88,10 @@ export default function AboutPage() {
               <div className="text-sm text-muted">{about.teams}</div>
             </li>
           </ul>
-          <ReadingStrip />
+          <div className="flex flex-col gap-2.5">
+            <RaceStrip />
+            <ReadingStrip />
+          </div>
         </div>
       </Section>
       <Section title="Contact">

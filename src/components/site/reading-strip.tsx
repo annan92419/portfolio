@@ -2,7 +2,18 @@ import { GOODREADS_PROFILE, getShelves, type Book } from "@/lib/goodreads";
 
 type Kind = "now" | "read" | "next";
 const LABEL: Record<Kind, string> = { now: "Reading", read: "Read", next: "Up next" };
-const READ_SHOWN = 8;
+const READ_SHOWN = 10;
+
+// The row must fit the content column. Phones scroll the row, so they show more;
+// from lg up to xl the column is narrow, so Read and Up next show fewer there.
+function visibility(kind: Kind, i: number): string {
+  if (kind === "read") {
+    if (i >= 8) return "hidden xl:contents";
+    if (i >= 4) return "contents lg:hidden xl:contents";
+  }
+  if (kind === "next" && i >= 2) return "contents lg:hidden xl:contents";
+  return "contents";
+}
 
 function Cover({ book, kind }: { book: Book; kind: Kind }) {
   const size = kind === "now" ? "h-[51px] w-[34px]" : "h-[42px] w-[28px]";
@@ -22,7 +33,7 @@ function Cover({ book, kind }: { book: Book; kind: Kind }) {
     >
       <span
         role="tooltip"
-        className="pointer-events-none absolute bottom-[calc(100%+10px)] left-[-6px] z-10 hidden w-[220px] rounded-lg border border-line-strong bg-line px-2.5 py-2 text-xs leading-snug shadow-lg md:group-hover:block md:group-focus-visible:block"
+        className="pointer-events-none absolute bottom-[calc(100%+10px)] left-[-6px] z-10 hidden w-[220px] rounded-lg border border-line-strong bg-line px-2.5 py-2 text-xs leading-snug shadow-lg lg:group-hover:block lg:group-focus-visible:block"
       >
         <span className="block font-semibold text-ink">{book.title}</span>
         <span className="block text-muted">
@@ -47,8 +58,10 @@ function Group({ kind, books }: { kind: Kind; books: Book[] }) {
     <div className="flex flex-none items-center gap-2.5">
       <span className="whitespace-nowrap text-xs tracking-wide text-muted">{LABEL[kind]}</span>
       <div className="flex items-center gap-1.5">
-        {books.map((b) => (
-          <Cover key={b.url || b.title} book={b} kind={kind} />
+        {books.map((b, i) => (
+          <span key={b.url || b.title} className={visibility(kind, i)}>
+            <Cover book={b} kind={kind} />
+          </span>
         ))}
       </div>
     </div>
@@ -68,13 +81,13 @@ export async function ReadingStrip() {
   const total = reading.length + read.length + next.length;
 
   return (
-    <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3.5">
+    <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3.5">
       <div
-        className="flex items-center gap-3.5 overflow-x-auto px-0.5 py-1.5 [scrollbar-width:none] md:overflow-visible"
+        className="flex items-center gap-3.5 overflow-x-auto px-0.5 py-1.5 [scrollbar-width:none] lg:flex-1 lg:justify-between lg:overflow-visible"
         aria-label="Books on my Goodreads shelves"
       >
         {groups.map((g, i) => (
-          <div key={g.kind} className="flex flex-none items-center gap-3.5">
+          <div key={g.kind} className="flex flex-none items-center gap-3.5 lg:contents">
             {i > 0 && <Divider />}
             <Group kind={g.kind} books={g.books} />
           </div>

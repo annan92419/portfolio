@@ -39,7 +39,7 @@ export function Nav() {
       <div className="flex items-center justify-between px-4 py-4 md:px-16 md:py-5">
         <Link
           href="/"
-          className="font-display text-[19px] font-bold text-ink"
+          className="font-display text-[19px] font-bold text-accent transition-colors hover:text-accent-hover"
         >
           {profile.name}
         </Link>

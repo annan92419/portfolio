@@ -20,6 +20,7 @@ export type Project = {
   featured: boolean;
 };
 export type Term = { kind: "cs" | "math"; when: string; course: string; detail: string };
+export type Race = { status: "raced" | "next"; title: string; detail: string; href: string };
 export type Award = { title: string; detail: string; year: string; href?: string };
 export type Publication = {
   title: string;
@@ -307,11 +308,26 @@ export const about = {
     { group: "Algorithms & optimisation", items: ["Approximation algorithms", "Linear and integer programming"] },
   ],
   beyond: [
-    { title: "Running", detail: "10K this year: 5th of 186 runners, 7:31 /mi average pace" },
+    { title: "Running", detail: "Racing around Atlanta; training for a half marathon" },
     { title: "Badminton", detail: "Casual games" },
     { title: "Swimming", detail: "Learning" },
   ],
   teams: "Arsenal · OKC Thunder · Ravens · Oilers",
+  // Raced: link to the result. Up next: link to the race page until it's run.
+  races: [
+    {
+      status: "raced",
+      title: "Popsicle 10K · Atlanta",
+      detail: "Aug 2026 · 5th of 186 · 7:31 /mi",
+      href: "https://runsignup.com/Race/Results/78834/IndividualResult/RXdgR?resultSetId=678072#U125996377",
+    },
+    {
+      status: "next",
+      title: "Publix Atlanta Half Marathon",
+      detail: "March 2027 · training now",
+      href: "https://www.atlantatrackclub.org/publix-atlanta-marathon",
+    },
+  ] as Race[],
 };
 
 export const navLinks: LinkItem[] = [
